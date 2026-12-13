@@ -87,13 +87,9 @@ function rewriteEpisodeHtml(htmlResponse, episode, origin) {
           el.setAttribute("content", desc);
         },
       })
-      .on("head", {
+      .on('meta[property="og:image"], meta[name="twitter:image"]', {
         element(el) {
-          el.append(
-            `<meta property="og:image" content="${escapeAttr(image)}" />` +
-              `<meta name="twitter:card" content="summary_large_image" />`,
-            { html: true },
-          );
+          el.setAttribute("content", image);
         },
       })
       .transform(htmlResponse);
