@@ -84,9 +84,12 @@ document.addEventListener(
   true,
 );
 
-function cover(e) {
+function cover(e, lazy = false, priority = false) {
+  const attrs =
+    (lazy ? ' loading="lazy"' : "") +
+    (priority ? ' fetchpriority="high"' : "");
   return `<span aria-hidden="true" class="cover">
-    <img src="${escape(e.cover || showCover)}" alt="" width="1200" height="1200" draggable="false" decoding="async">
+    <img src="${escape(e.cover || showCover)}" alt="" width="1200" height="1200" draggable="false" decoding="async"${attrs}>
   </span>`;
 }
 function button(i, label = false) {
@@ -99,7 +102,7 @@ function renderCollection() {
       .map(
         (e, i) => `
     <article data-ep-id="${escape(e.id)}">
-      <button class="art" data-notes="${i}" aria-label="Liner notes for ${escape(e.guest)}">${cover(e)}</button>
+      <button class="art" data-notes="${i}" aria-label="Liner notes for ${escape(e.guest)}">${cover(e, true)}</button>
       <button class="summary" data-notes="${i}">
         <span class="who">${escape(e.guest)}</span>
         <span class="subject">${escape(e.title)}</span>
@@ -128,7 +131,7 @@ function renderShelf() {
     const record = document.createElement("button");
     record.className = "record";
     record.dataset.record = i;
-    record.innerHTML = cover(e);
+    record.innerHTML = cover(e, false, i === current);
     rack.append(record);
   });
   $("#steps").innerHTML = episodes

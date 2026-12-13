@@ -17,7 +17,7 @@ async function loadEpisodes(url, ctx) {
       headers: { "Cache-Control": "public, max-age=900" },
     });
     const staleResponse = Response.json(episodes, {
-      headers: { "Cache-Control": "public, max-age=86400" },
+      headers: { "Cache-Control": "public, max-age=604800" },
     });
     ctx.waitUntil(
       Promise.all([
@@ -114,8 +114,14 @@ export default {
       );
       let items = [];
       try {
-        const { response } = await loadEpisodes(url, ctx);
-        if (response.ok) items = await response.clone().json();
+        const hit =
+          (await caches.default.match(
+            new Request(new URL("/api/episodes", url).href),
+          )) ||
+          (await caches.default.match(
+            new Request(new URL("/api/episodes" + STALE_QUERY, url).href),
+          ));
+        if (hit?.ok) items = await hit.clone().json();
       } catch {}
       const episodes = mergeFeed(items);
       const episode = episodes.find((e) => e.id === id);

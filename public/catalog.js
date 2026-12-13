@@ -16,9 +16,9 @@ export const catalog = [
     id: "67b55809-d422-4768-962f-2e6dcc075715",
     season: 1,
     number: 2,
-    cover: "/img/episodes/show.jpg",
+    cover: "/img/episodes/bhavya.webp",
     coverSource:
-      "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/12582120/12582120-1788366920649-516c69606c6d5.jpg",
+      "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/12582120/12582120-1797161700618-0dece638d6ee4.jpg",
   },
   {
     apple:
@@ -36,9 +36,9 @@ export const catalog = [
     id: "243160c0-fd08-48ef-a431-25068a01194e",
     season: 1,
     number: 1,
-    cover: "/img/episodes/shivam-dewan.jpg",
+    cover: "/img/episodes/shivam-dewan.webp",
     coverSource:
-      "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/12582120/12582120-1789299536492-9c73ef738af64.jpg",
+      "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/12582120/12582120-1797161672998-632cf55c31e2a.jpg",
   },
   {
     apple:
@@ -55,7 +55,7 @@ export const catalog = [
       "Asit returns after a long break to share what happened and where the show is going.",
     id: "338c2363-6b4c-486a-a651-c31345c3e52a",
     number: null,
-    cover: "/img/episodes/show.jpg",
+    cover: "/img/episodes/show.webp",
     coverSource:
       "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/12582120/12582120-1788366920649-516c69606c6d5.jpg",
   },
@@ -74,7 +74,7 @@ export const catalog = [
       "Gopi, also known as Aawaari, talks through how she finds inspiration for the photographs she makes.",
     id: "466fb206-8b74-4e3c-bc28-e3db9bad7ebc",
     number: 4,
-    cover: "/img/episodes/gopi-vadsak.jpg",
+    cover: "/img/episodes/gopi-vadsak.webp",
     coverSource:
       "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_episode/12582120/12582120-1620074787040-712211313de01.jpg",
   },
@@ -93,7 +93,7 @@ export const catalog = [
       "Bilal and Asit compare experiences of India, Egypt and the West, from belief and science to questions of privilege.",
     id: "47dd9b6f-c6e3-4e66-845b-ab51f1fbc628",
     number: 3,
-    cover: "/img/episodes/bilal-ali.jpg",
+    cover: "/img/episodes/bilal-ali.webp",
     coverSource:
       "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_episode/12582120/12582120-1619018159249-4916b4bc27297.jpg",
   },
@@ -112,7 +112,7 @@ export const catalog = [
       "Alex, known as Liquidverve, shares her path into portrait photography and the craft behind her edits.",
     id: "72399c9f-911d-48d7-861c-8ad742d9600f",
     number: 2,
-    cover: "/img/episodes/alex-miller.jpg",
+    cover: "/img/episodes/alex-miller.webp",
     coverSource:
       "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_episode/12582120/12582120-1618831204576-484eea25bf1bc.jpg",
   },
@@ -131,7 +131,7 @@ export const catalog = [
       "Blesson talks about visual identity, getting started as a freelancer and the Shape Mark Exploration challenge.",
     id: "27ca94c8-eea9-45fc-96af-dcbfac746a66",
     number: 1,
-    cover: "/img/episodes/blesson-varghese.jpg",
+    cover: "/img/episodes/blesson-varghese.webp",
     coverSource:
       "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_episode/12582120/12582120-1618831860733-2f68c811af286.jpg",
   },
@@ -178,4 +178,4 @@ export const platforms = [
     icon: "/img/platforms/castro.svg",
   },
 ];
-export const showCover = "/img/episodes/show.jpg";
+export const showCover = "/img/episodes/show.webp";

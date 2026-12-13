@@ -90,7 +90,7 @@ test("Worker only handles the public episode route and caches successful reads",
 const withImage = (id, url) =>
   item(id).replace("</item>", '<itunes:image href="' + url + '"/></item>');
 
-test("each published image resolves to its bundled JPEG", () => {
+test("each published image resolves to its bundled WebP", () => {
   const items = readFeed(
     feed(catalog.map((e) => withImage(e.id, e.coverSource)).join("")),
   );
@@ -99,7 +99,8 @@ test("each published image resolves to its bundled JPEG", () => {
     const bytes = readFileSync(
       new URL("../public" + row.cover, import.meta.url),
     );
-    assert.equal(bytes.readUInt16BE(0), 0xffd8);
+    assert.equal(bytes.subarray(0, 4).toString("ascii"), "RIFF");
+    assert.equal(bytes.subarray(8, 12).toString("ascii"), "WEBP");
   }
 });
 
