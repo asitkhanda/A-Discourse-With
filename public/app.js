@@ -166,8 +166,32 @@ function position() {
     <strong>${meter} Playing ${meter}</strong></div>
     <h2>${escape(e.title)}</h2>
     <div class="details"><span>${escape(e.guest)}</span><span>·</span><span>${duration(e)}</span></div>`;
+  pressVinyl(e);
   tintShelf(e.cover || showCover);
   updateControls();
+}
+
+const pressings = [
+  { base: "#080808", mid: "#373635", shine: "#595956", label: "#d7dd33", angle: "0deg", track: "10%" },
+  { base: "#120c09", mid: "#3d3129", shine: "#635145", label: "#d9b566", angle: "38deg", track: "8.8%" },
+  { base: "#080c14", mid: "#28344a", shine: "#475a7d", label: "#8ba1d6", angle: "76deg", track: "11.4%" },
+  { base: "#14090b", mid: "#3f2428", shine: "#663c42", label: "#d67b5e", angle: "115deg", track: "9.4%" },
+  { base: "#0a0e0a", mid: "#2d382d", shine: "#4e5e4d", label: "#a6bd84", angle: "152deg", track: "12.2%" },
+  { base: "#0f0f10", mid: "#38383c", shine: "#5e5e64", label: "#dfd4be", angle: "204deg", track: "10.6%" },
+  { base: "#120e08", mid: "#3b3022", shine: "#614e38", label: "#d9964e", angle: "268deg", track: "9.1%" },
+];
+function pressVinyl(e) {
+  const disc = $("#disc");
+  if (!disc) return;
+  let hash = 0;
+  for (let i = 0; i < e.id.length; i++) hash = (hash * 31 + e.id.charCodeAt(i)) >>> 0;
+  const p = pressings[hash % pressings.length];
+  disc.style.setProperty("--vinyl-base", p.base);
+  disc.style.setProperty("--vinyl-mid", p.mid);
+  disc.style.setProperty("--vinyl-shine", p.shine);
+  disc.style.setProperty("--vinyl-label", p.label);
+  disc.style.setProperty("--vinyl-angle", p.angle);
+  disc.style.setProperty("--vinyl-track", p.track);
 }
 
 const tintCache = new Map();
@@ -210,13 +234,31 @@ function tintShelf(src) {
   img.onerror = () => rack.style.removeProperty("--glow");
   img.src = src;
 }
+let browseTimer = 0,
+  revealTimer = 0;
 function browse(i) {
   const next = wrap(i);
-  if (next === current) return;
+  if (next === current && !browseTimer) return;
   const keepPlaying = !audio.paused && !error;
-  current = next;
-  position();
-  if (keepPlaying) play(current);
+  clearTimeout(browseTimer);
+  clearTimeout(revealTimer);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    current = next;
+    position();
+    if (keepPlaying) play(current);
+    return;
+  }
+  rack.classList.add("tucking");
+  browseTimer = setTimeout(() => {
+    browseTimer = 0;
+    current = next;
+    position();
+    if (keepPlaying) play(current);
+    revealTimer = setTimeout(() => {
+      revealTimer = 0;
+      rack.classList.remove("tucking");
+    }, 240);
+  }, 210);
 }
 function updateControls() {
   const on = !audio.paused && !error;
