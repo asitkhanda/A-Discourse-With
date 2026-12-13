@@ -257,8 +257,8 @@ function browse(i) {
     revealTimer = setTimeout(() => {
       revealTimer = 0;
       rack.classList.remove("tucking");
-    }, 240);
-  }, 210);
+    }, 430);
+  }, 200);
 }
 function updateControls() {
   const on = !audio.paused && !error;

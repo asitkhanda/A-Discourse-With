@@ -270,11 +270,11 @@ nav {
   left: 140%;
 }
 #disc {
-  width: calc(var(--d) * 0.97);
-  height: calc(var(--d) * 0.97);
-  transform: translate(-29%, -50%);
+  width: calc(var(--d) * 0.93);
+  height: calc(var(--d) * 0.93);
+  transform: translate(-28%, -50%);
   border-radius: 50%;
-  z-index: 0;
+  z-index: 1;
 }
 #disc .vinyl {
   inset: 0;
@@ -289,14 +289,17 @@ nav {
   }
 }
 .playing #disc {
-  transform: translate(-16%, -50%) scale(0.94);
+  transform: translate(-25%, -50%) scale(0.96);
+}
+.playing .tonearm svg {
+  transform: rotate(12deg);
 }
 #rack.tucking #disc {
-  transform: translate(-68%, -50%) scale(0.95);
-  opacity: 0.92;
+  transform: translate(-68%, -50%) scale(0.94);
+  opacity: 0;
   transition:
-    transform 210ms var(--ease),
-    opacity 180ms var(--ease);
+    transform 200ms var(--ease),
+    opacity 90ms 110ms linear;
 }
 .playing .vinyl {
   animation-play-state: running !important;
@@ -1103,7 +1106,7 @@ article.is-active .art .cover {
     transform: translate(-78%, -50%) scale(0.88) rotate(-3deg);
   }
   .playing #disc {
-    transform: translate(-17%, -50%) scale(0.88);
+    transform: translate(-24%, -50%) scale(0.94);
   }
   .deck {
     padding: 42px 0 46px;
