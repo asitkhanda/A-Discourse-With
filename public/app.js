@@ -478,7 +478,8 @@ function openInfo(action) {
   const extra =
     action === "menu"
       ? badges() +
-        `<button class="about-link" data-action="about">About the show ${ico("arrowRight", 18)}</button>`
+        `<a class="about-link" href="#episodes" data-action="close"><span>Episodes</span>${ico("arrowRight", 18)}</a>` +
+        `<button class="about-link" data-action="about"><span>About the show</span>${ico("arrowRight", 18)}</button>`
       : action === "about"
         ? ""
         : badges();
@@ -490,7 +491,7 @@ document.addEventListener("click", async (event) => {
     dialog.close();
     return;
   }
-  const b = event.target.closest("button");
+  const b = event.target.closest("button,a[data-action]");
   if (!b) return;
   const d = b.dataset;
   if (d.play != null) {
