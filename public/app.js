@@ -164,8 +164,8 @@ function position() {
   $("#track").innerHTML =
     `<div class="eyebrow"><span>${date(e)} &nbsp; / &nbsp; ${escape(e.topic)}</span>
     <strong>${meter} Playing ${meter}</strong></div>
-    <h2>${escape(e.title)}</h2>
-    <div class="details"><span>${escape(e.guest)}</span><span>·</span><span>${duration(e)}</span></div>`;
+    <h2>${escape(e.guest)}</h2>
+    <div class="details"><span>${escape(e.title)}</span><span>·</span><span>${duration(e)}</span></div>`;
   pressVinyl(e);
   tintShelf(e.cover || showCover);
   updateControls();
