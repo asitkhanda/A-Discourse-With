@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f6f1e7" />
+    <title>A Discourse With — A podcast by Asit Khanda</title>
+    <meta
+      name="description"
+      content="Conversations with designers, photographers and independent makers. Browse Asit Khanda’s record shelf and listen to the podcast."
+    />
+    <meta property="og:title" content="A Discourse With" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Conversations about creative work, hosted by Asit Khanda."
+    />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="A Discourse With"
+      href="https://anchor.fm/s/4b976120/podcast/rss"
+    />
+    <link rel="icon" href="/img/badge.svg" />
+    <link
+      rel="preload"
+      as="font"
+      href="/fonts/dm-sans.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="/fonts/fraunces.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="/fonts/fraunces-italic.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="/fonts/jetbrains-mono.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/art.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#episodes">Skip to episodes</a>
+    <main>
+      <section class="room" id="home" aria-label="Record shelf">
+        <header class="wrap">
+          <h1>
+            <a href="#home"
+              ><img class="logo" alt="A Discourse With" src="/img/logo.svg"
+            /></a>
+          </h1>
+          <nav aria-label="Main">
+            <a href="#episodes">Episodes</a>
+            <button data-action="about">About</button>
+            <button data-action="listen" class="pill">
+              <span data-icon="phones"></span>Listen on
+            </button>
+            <button data-action="menu" class="menu" aria-label="Menu">
+              <span data-icon="menu"></span>
+            </button>
+          </nav>
+        </header>
+        <div
+          id="rack"
+          role="group"
+          aria-label="Browse records"
+          aria-roledescription="carousel"
+        >
+          <button id="disc" aria-label="Play record" data-action="play">
+            <span class="vinyl"></span>
+          </button>
+        </div>
+        <div class="deck">
+          <div id="track" aria-live="polite" aria-atomic="true"></div>
+          <div class="transport">
+            <button data-action="prev" aria-label="Previous episode">
+              <span data-icon="prev"></span>
+            </button>
+            <button
+              data-action="play"
+              aria-label="Play"
+              class="primary"
+            ></button>
+            <button data-action="next" aria-label="Next episode">
+              <span data-icon="next"></span>
+            </button>
+          </div>
+          <div id="steps" role="group" aria-label="Choose episode"></div>
+          <p class="tagline">Conversations worth having.</p>
+        </div>
+      </section>
+      <section class="wrap" id="episodes" aria-labelledby="archive">
+        <div class="archive-head">
+          <h2 id="archive">The collection</h2>
+          <div class="views" role="group" aria-label="Collection view">
+            <button data-view="grid" aria-pressed="true">Grid</button>
+            <button data-view="list" aria-pressed="false">List</button>
+          </div>
+        </div>
+        <div id="catalog" class="grid"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <small>© A Discourse With</small>
+      <a
+        class="platform-tile footer-spotify"
+        href="https://open.spotify.com/show/2IoxLgKSFCABsQdUdCQsqo"
+        target="_blank"
+        rel="noopener"
+      >
+        <img src="/img/platforms/spotify.svg" alt="" width="16" height="16" />
+        <span>Listen on Spotify</span>
+      </a>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div id="panel"></div>
+    </dialog>
+    <audio id="audio" preload="none"></audio>
+    <aside hidden id="bar" aria-label="Episode player"></aside>
+    <div id="announce" class="skip" aria-live="polite" aria-atomic="true"></div>
+    <noscript
+      >Listen to A Discourse With on
+      <a href="https://open.spotify.com/show/2IoxLgKSFCABsQdUdCQsqo">Spotify</a>
+      or
+      <a href="https://podcasts.apple.com/in/podcast/id1552670831"
+        >Apple Podcasts</a
+      >.</noscript
+    >
+  </body>
+</html>
