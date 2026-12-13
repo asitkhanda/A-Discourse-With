@@ -658,6 +658,30 @@ footer .badges {
   gap: 8px;
   width: auto;
 }
+footer .footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-self: end;
+  gap: 10px;
+}
+.kofi-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: #d7dd32;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid #321c121f;
+}
+.kofi-btn:hover {
+  transform: translateY(-2px);
+  background: #e1e742;
+}
 footer .platform-tile {
   flex-direction: row;
   height: auto;
