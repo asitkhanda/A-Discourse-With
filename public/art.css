@@ -12,20 +12,25 @@
     inset 0 0 0 5px #333;
   background:
     repeating-radial-gradient(circle, #13131388 0 1px, transparent 1px 2px),
-    repeating-radial-gradient(circle, transparent 0 10%, #030303a6 10.4% 11%),
+    repeating-radial-gradient(
+      circle,
+      transparent 0 var(--vinyl-track, 10%),
+      #030303a6 calc(var(--vinyl-track, 10%) + 0.4%) calc(var(--vinyl-track, 10%) + 1%)
+    ),
     conic-gradient(
-      #080808,
-      #373635 9%,
+      from var(--vinyl-angle, 0deg),
+      var(--vinyl-base, #080808),
+      var(--vinyl-mid, #373635) 9%,
       #111 15%,
-      #515150 21%,
+      var(--vinyl-shine, #515150) 21%,
       #171717 28%,
-      #080808 37%,
-      #595956 45%,
+      var(--vinyl-base, #080808) 37%,
+      var(--vinyl-shine, #595956) 45%,
       #0a0a09 52%,
-      #333 63%,
+      var(--vinyl-mid, #333) 63%,
       #131313 78%,
-      #444 91%,
-      #080808
+      var(--vinyl-mid, #444) 91%,
+      var(--vinyl-base, #080808)
     );
 }
 .vinyl:before,
@@ -33,7 +38,7 @@
   content: "";
   position: absolute;
   inset: 32%;
-  background: #d7dd33 url(img/badge.svg) center/100% no-repeat;
+  background: var(--vinyl-label, #d7dd33) url(img/badge.svg) center/100% no-repeat;
   border-radius: 50%;
   box-shadow:
     0 0 0 10px #141312,

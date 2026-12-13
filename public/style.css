@@ -291,6 +291,13 @@ nav {
 .playing #disc {
   transform: translate(-16%, -50%) scale(0.94);
 }
+#rack.tucking #disc {
+  transform: translate(-68%, -50%) scale(0.95);
+  opacity: 0.92;
+  transition:
+    transform 210ms var(--ease),
+    opacity 180ms var(--ease);
+}
 .playing .vinyl {
   animation-play-state: running !important;
 }
