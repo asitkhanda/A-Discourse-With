@@ -473,12 +473,11 @@ function openInfo(action) {
       '<img src="/img/symbol.svg" class="mark" alt="">' +
       heading +
       "Listen on</h2><p>Follow A Discourse With on your favourite podcast app.</p>",
-    menu: heading + "Listen on</h2>",
+    menu: heading + "Menu</h2>",
   };
   const extra =
     action === "menu"
-      ? badges() +
-        `<a class="about-link" href="#episodes" data-action="close"><span>Episodes</span>${ico("arrowRight", 18)}</a>` +
+      ? `<a class="about-link" href="#episodes" data-action="close"><span>Episodes</span>${ico("arrowRight", 18)}</a>` +
         `<button class="about-link" data-action="about"><span>About the show</span>${ico("arrowRight", 18)}</button>`
       : action === "about"
         ? ""
