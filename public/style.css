@@ -1039,14 +1039,26 @@ article.is-active .art .cover {
     width: 114px;
   }
   nav {
-    gap: 20px;
+    gap: 12px;
     width: auto;
     font-size: 13px;
   }
   nav > button,
-  .nav-end,
   .pill {
     display: none;
+  }
+  .nav-end {
+    margin-left: 0;
+  }
+  .nav-kofi {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .nav-kofi svg {
+    width: 14px;
+    height: 14px;
   }
   .menu {
     display: flex;
