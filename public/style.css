@@ -272,7 +272,7 @@ nav {
 #disc {
   width: calc(var(--d) * 0.93);
   height: calc(var(--d) * 0.93);
-  transform: translate(-28%, -50%);
+  transform: translate(-31%, -50%);
   border-radius: 50%;
   z-index: 1;
 }
@@ -289,7 +289,7 @@ nav {
   }
 }
 .playing #disc {
-  transform: translate(-25%, -50%) scale(0.96);
+  transform: translate(-26.3%, -50%);
 }
 .playing .tonearm svg {
   transform: rotate(12deg);
@@ -1104,9 +1104,6 @@ article.is-active .art .cover {
   }
   .playing .record[data-pos="0"] {
     transform: translate(-78%, -50%) scale(0.88) rotate(-3deg);
-  }
-  .playing #disc {
-    transform: translate(-24%, -50%) scale(0.94);
   }
   .deck {
     padding: 42px 0 46px;
