@@ -1160,9 +1160,16 @@ article.is-active .art .cover {
     display: none;
   }
   footer {
-    gap: 26px;
-    padding: 27px 0 45px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 28px 0 44px;
     font-size: 13px;
+  }
+  footer .footer-actions {
+    order: -1;
+    justify-self: start;
+    width: 100%;
+    gap: 10px;
   }
   footer .logo {
     width: 108px;
