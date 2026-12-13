@@ -182,8 +182,18 @@ nav {
   border-radius: 100px;
   flex-shrink: 0;
 }
-.pill {
+.nav-end {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-kofi {
+  height: 46px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.pill {
   border: 1px solid #321c12ad;
   padding: 0 21px;
   height: 46px;
@@ -1034,6 +1044,7 @@ article.is-active .art .cover {
     font-size: 13px;
   }
   nav > button,
+  .nav-end,
   .pill {
     display: none;
   }
