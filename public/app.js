@@ -478,7 +478,7 @@ function openInfo(action) {
   const extra =
     action === "menu"
       ? badges() +
-        '<button class="about-link" data-action="about">About the show →</button>'
+        `<button class="about-link" data-action="about">About the show ${ico("arrowRight", 18)}</button>`
       : action === "about"
         ? ""
         : badges();
