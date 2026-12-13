@@ -627,7 +627,6 @@ function deepLink() {
   if (!id) return;
   const i = episodes.findIndex((e) => e.id === id);
   if (i >= 0) {
-    interacted = true;
     current = i;
     position();
     notes(i);
@@ -663,11 +662,14 @@ async function refresh() {
     const response = await fetch("/api/episodes");
     if (!response.ok) return;
     const items = await response.json();
+    const deepLinked =
+      location.pathname.startsWith("/episode/") ||
+      location.hash.startsWith("#episode=");
     if (
       !Array.isArray(items) ||
       !items.length ||
       interacted ||
-      dialog.open ||
+      (dialog.open && !deepLinked) ||
       active
     )
       return;
